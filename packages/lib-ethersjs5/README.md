@@ -34,4 +34,12 @@ return (
 ).connect(rpcProvider)
 ```
 
+## ENS names
+
+`DfnsWallet` resolves ENS names through the provider you connect. ethers.js v5 has no built-in support for [ENSv2](https://docs.ens.domains/web/ensv2-readiness), so if you use ENS names, install the [ENS patch](https://github.com/ensdomains/ethers-patch) and import it once at the entrypoint of your program,
+
+```typescript
+import '@ensdomains/ethers-patch-v5'
+```
+
 Go checkout the [examples](../../examples/libs/ethersjs/v5/) we have that showcase how you can use ethers.js to start developing dapps with Dfns wallets.
