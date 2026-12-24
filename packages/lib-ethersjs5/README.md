@@ -42,4 +42,12 @@ return (
 import '@ensdomains/ethers-patch-v5'
 ```
 
+Node.js cannot `import` the patch from a native ES module. Load its CommonJS build there instead,
+
+```typescript
+import { createRequire } from 'node:module'
+
+createRequire(import.meta.url)('@ensdomains/ethers-patch-v5')
+```
+
 Go checkout the [examples](../../examples/libs/ethersjs/v5/) we have that showcase how you can use ethers.js to start developing dapps with Dfns wallets.
